@@ -1,4 +1,32 @@
-package PACKAGE_NAME;
+public class Livre extends Media implements Empruntable {
 
-public class Livre {
+    private String auteur;
+    private int nbPages;
+
+    public Livre(String titre, int anneePublication,
+                 String auteur, int nbPages) {
+
+        super(titre, anneePublication);
+        this.auteur = auteur;
+        this.nbPages = nbPages;
+    }
+
+    public String getAuteur() {
+        return auteur;
+    }
+
+    public int getNbPages() {
+        return nbPages;
+    }
+
+    @Override
+    public String getDescription() {
+        return "Livre de " + auteur + ", "
+                + nbPages + " pages.";
+    }
+
+    @Override
+    public void emprunter() {
+        System.out.println("Emprunt du livre : " + getTitre());
+    }
 }
